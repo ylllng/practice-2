@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="История справочника" id="scd2">
+    <mxGraphModel pageWidth="1430" pageHeight="670" page="1" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=32;fontStyle=1;fontColor=#20354A;text;strokeColor=none;fillColor=none;" value="История справочника на дату">
+          <mxGeometry as="geometry" x="0" y="18" width="1430" height="50" />
+        </mxCell>
+        <mxCell id="sub" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=19;fontStyle=0;fontColor=#20354A;text;strokeColor=none;fillColor=none;" value="PostgreSQL  →  логический CDC  →  версии SCD Type 2 в Iceberg">
+          <mxGeometry as="geometry" x="0" y="72" width="1430" height="35" />
+        </mxCell>
+        <mxCell id="a" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=17;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#E2F2EE;strokeColor=#20354A;strokeWidth=2;" value="PostgreSQL&#10;Счета и заказы">
+          <mxGeometry as="geometry" x="45" y="155" width="310" height="96" />
+        </mxCell>
+        <mxCell id="b" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=17;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#E2F2EE;strokeColor=#20354A;strokeWidth=2;" value="Логический слот&#10;pgoutput · публикация">
+          <mxGeometry as="geometry" x="560" y="155" width="310" height="96" />
+        </mxCell>
+        <mxCell id="c" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=17;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#E6EEF9;strokeColor=#20354A;strokeWidth=2;" value="Python · приём CDC&#10;Дедупликация по LSN и позиции">
+          <mxGeometry as="geometry" x="1075" y="155" width="310" height="96" />
+        </mxCell>
+        <mxCell id="d" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=17;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#FFF0D9;strokeColor=#20354A;strokeWidth=2;" value="Iceberg · changes&#10;Журнал изменений в Parquet">
+          <mxGeometry as="geometry" x="1075" y="420" width="310" height="96" />
+        </mxCell>
+        <mxCell id="e" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=17;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#E6EEF9;strokeColor=#20354A;strokeWidth=2;" value="Python · построение SCD2&#10;Интервалы действия версий">
+          <mxGeometry as="geometry" x="560" y="420" width="310" height="96" />
+        </mxCell>
+        <mxCell id="f" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=17;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#FFF0D9;strokeColor=#20354A;strokeWidth=2;" value="Iceberg · history&#10;Срез на дату для аналитика">
+          <mxGeometry as="geometry" x="45" y="420" width="310" height="96" />
+        </mxCell>
+        <mxCell id="ab" parent="1" edge="1" source="a" target="b" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#365671;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ablabel" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#20354A;text;strokeColor=none;fillColor=none;" value="записи WAL">
+          <mxGeometry as="geometry" x="357" y="166" width="200" height="32" />
+        </mxCell>
+        <mxCell id="bc" parent="1" edge="1" source="b" target="c" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#365671;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="bclabel" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#20354A;text;strokeColor=none;fillColor=none;" value="пакет pgoutput">
+          <mxGeometry as="geometry" x="873" y="166" width="200" height="32" />
+        </mxCell>
+        <mxCell id="cd" parent="1" edge="1" source="c" target="d" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#365671;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="cdlabel" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#20354A;text;strokeColor=none;fillColor=none;" value="новые события">
+          <mxGeometry as="geometry" x="1235" y="310" width="168" height="38" />
+        </mxCell>
+        <mxCell id="de" parent="1" edge="1" source="d" target="e" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#365671;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="delabel" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#20354A;text;strokeColor=none;fillColor=none;" value="события по ключу">
+          <mxGeometry as="geometry" x="873" y="430" width="200" height="32" />
+        </mxCell>
+        <mxCell id="ef" parent="1" edge="1" source="e" target="f" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#365671;strokeWidth=2;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="eflabel" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=15;fontStyle=0;fontColor=#20354A;text;strokeColor=none;fillColor=none;" value="версии и границы">
+          <mxGeometry as="geometry" x="357" y="430" width="200" height="32" />
+        </mxCell>
+        <mxCell id="legend0" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#E2F2EE;strokeColor=#20354A;strokeWidth=2;" value="Источник и захват">
+          <mxGeometry as="geometry" x="260" y="583" width="272" height="45" />
+        </mxCell>
+        <mxCell id="legend1" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#E6EEF9;strokeColor=#20354A;strokeWidth=2;" value="Обработка">
+          <mxGeometry as="geometry" x="570" y="583" width="272" height="45" />
+        </mxCell>
+        <mxCell id="legend2" parent="1" vertex="1" style="whiteSpace=wrap;html=0;align=center;verticalAlign=middle;fontFamily=DejaVu Sans;fontSize=16;fontStyle=0;fontColor=#20354A;rounded=1;arcSize=12;fillColor=#FFF0D9;strokeColor=#20354A;strokeWidth=2;" value="Хранение Lakehouse">
+          <mxGeometry as="geometry" x="880" y="583" width="272" height="45" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

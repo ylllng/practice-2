@@ -1,0 +1,3 @@
+psycopg2-binary==2.9.10
+pyiceberg[sql-sqlite,pyarrow]==0.9.1
+pyarrow==19.0.1

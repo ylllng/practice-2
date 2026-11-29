@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16
+    command: ["postgres", "-c", "wal_level=logical"]
+    environment:
+      POSTGRES_DB: practice
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: local_demo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./demo.sql:/demo.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U demo -d practice"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  worker:
+    build: .
+    environment:
+      SOURCE_DSN: postgresql://demo:local_demo@postgres/practice
+      LAKE_DIR: /lake
+    volumes:
+      - warehouse:/lake
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: on-failure
+volumes:
+  pgdata:
+  warehouse:
